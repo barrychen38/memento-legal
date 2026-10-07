@@ -3,106 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>隐私政策 · Memento</title>
+  <title>隐私政策 · 片刻 Memento</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
     <header>
       <h1>隐私政策</h1>
-      <p class="meta">Memento · 最近更新：2026 年 8 月 30 日</p>
+      <p class="meta">片刻 Memento · 最近更新：2026 年 10 月 7 日</p>
     </header>
     <nav>
       <a href="index.html">支持</a>
       <a href="terms.html">使用条款</a>
     </nav>
 
-    <p>Memento（「本 App」）由 Barry Chen（「开发者」）提供。本政策说明本 App 如何处理信息。核心原则：<strong>不设账号、不设开发者服务器、不追踪、不把你的回忆上传到开发者可控的任何地方。</strong></p>
+    <p>片刻 Memento（「本 App」）由 Barry Chen（「开发者」）提供。本政策说明回忆、权限和系统服务如何处理信息。<strong>本 App 不设账号，不设开发者服务器，不包含广告或分析 SDK，也不把你的回忆上传给开发者。</strong></p>
 
-    <h2>1. 我们不收集的数据</h2>
-    <p>开发者不会从本 App 收集、出售或与广告商共享个人信息。没有分析 SDK，没有广告 SDK，也没有开发者运营的云同步。</p>
-
-    <h2>2. 保存在你设备上的信息</h2>
-    <p>以下内容只写在你的 iPhone 上，卸载 App 或在设置中清空回忆后即删除：</p>
+    <h2>1. 本机保存的信息</h2>
+    <p>为创建、浏览、编辑、搜索和分享回忆，本 App 在你的 iPhone 上保存：</p>
     <ul>
-      <li>你拍摄或选取的照片，以及生成的回忆卡片</li>
-      <li>时间、地点名称、时区、备注</li>
-      <li>外观与语言等偏好</li>
-      <li>累计创建数量，用于免费额度</li>
-      <li>小组件展示所需的本地摘要</li>
+      <li>拍摄或选取的照片原文件、用于渲染的图像和生成的回忆卡片；照片原文件可能包含 EXIF 拍摄时间和 GPS 信息。</li>
+      <li>拍摄时间、时区、可用的经纬度、地点名称、备注、记录标识及创建和修改时间。</li>
+      <li>是否检测到人物等卡片生成结果；人物剪影和照片构图分析在设备上完成，不用于识别你的身份。</li>
+      <li>外观、语言、首次引导和照片导入提示的确认状态。</li>
+      <li>累计成功创建回忆的数量，以及购买解锁状态的本机缓存。购买权益会通过 Apple StoreKit 核验。</li>
+      <li>生成、替换照片和分享时所需的临时文件，以及本机搜索索引和图片缓存。</li>
     </ul>
+    <p>开发者不通过本 App 收集、出售你的照片、备注或位置，也不将这些信息用于广告或跨 App 追踪。</p>
 
-    <h2>3. 权限</h2>
+    <h2>2. 照片、相机和位置</h2>
     <ul>
-      <li><strong>相机</strong>：拍摄新照片以创建回忆。</li>
-      <li><strong>相册</strong>：选取已有照片，并读取拍摄时间与地点；在你选择保存分享图时写入相册。</li>
-      <li><strong>定位（使用期间）</strong>：可选。用于给拍摄的回忆标注地点。</li>
+      <li><strong>相机</strong>：仅在你选择拍照时用于创建回忆。</li>
+      <li><strong>照片选择</strong>：系统照片选择器提供你选中的单张照片，不要求授予整个图库的访问权限。若已有完整或有限的照片授权，App 可通过 PhotoKit 补充所选照片的拍摄时间和位置；否则使用文件中可用的元数据。</li>
+      <li><strong>添加照片</strong>：你选择将分享图保存到相册时，App 会请求添加照片权限。</li>
+      <li><strong>使用期间定位</strong>：拍照时尝试获取一次当前位置，为回忆补充地点；不持续追踪，也不在后台记录轨迹。未授权或无法取得位置时，仍可创建回忆并手动填写地点。</li>
     </ul>
-    <p>你可以在 iOS 设置中随时关闭这些权限。关闭后，对应能力不可用，已保存的回忆仍留在设备上。</p>
+    <p>你可以在 iOS 设置中管理权限。关闭相机或添加照片权限会限制对应功能；已保存的回忆仍可使用。<strong>关闭当前定位权限不会移除已保存的位置或照片本身的 GPS 信息。</strong>从相册导入照片时，App 仍可能使用照片中已有的坐标查询地点名称。</p>
 
-    <h2>4. 设备上的处理</h2>
-    <p>人物剪影在设备上用系统视觉框架完成，不会把照片送到开发者的服务器。</p>
-    <p>逆地理编码使用 Apple 的 MapKit / Core Location：坐标发给 Apple 以换回地点名称，结果只存在本机。开发者的服务器不会收到这些坐标。</p>
+    <h2>3. Apple 地点查询与购买服务</h2>
+    <p>有可用坐标时，App 通过 Apple 的 MapKit / Core Location 逆地理编码服务查询地点名称和时区，可能将该坐标发送给 Apple。结果保存在本机；开发者不会收到查询坐标。网络不可用或查询失败时，自动地点信息可能缺失，不影响手动填写。</p>
+    <p>一次性购买、恢复购买和购买权益核验由 Apple StoreKit 处理。App 在设备上读取解锁权益，并缓存解锁状态。开发者不通过本 App 获取银行卡信息或 Apple 账户密码。Apple 对这些服务的信息处理适用其<a href="https://www.apple.com/legal/privacy/">隐私政策</a>。</p>
 
-    <h2>5. 购买</h2>
-    <p>一次性买断由 Apple 通过 StoreKit 处理。付款信息由 Apple 保管。开发者只在设备上读取该商品是否已解锁，不保存银行卡或 Apple ID 密码。</p>
+    <h2>4. 设备姿态</h2>
+    <p>分享预览通过 CoreMotion 读取手机姿态，让相框随倾斜转动并呈现光影。采样用于当前预览，不保存为回忆或运动历史，不上传给开发者。预览结束或不再活动时停止采样；App 不使用健康数据或步数。</p>
 
-    <h2>6. 分享</h2>
-    <p>分享回忆卡片时，系统分享表由你选择目标（信息、相册等）。开发者不会代为发送。</p>
+    <h2>5. 主屏幕小组件</h2>
+    <p>为展示最新回忆和历史回顾，App 在同一设备的共享 App Group 容器中保存照片缩略图，以及回忆标识、拍摄时间、时区、地点、图片构图和更新信息，并共享语言偏好。这些文件供本 App 的小组件读取，不发送给开发者。小组件可以在主屏幕展示照片和地点；如不希望旁人看到，请移除小组件。</p>
 
-    <h2>7. 儿童</h2>
+    <h2>6. 分享与网页</h2>
+    <p>只有你主动选择分享或保存时，App 才通过系统分享菜单向你指定的应用提供分享图，或将图片写入相册。分享图可能包含照片、日期、地点和备注；分享前请检查预览。接收方应用如何保存或传输图片，适用其自身政策。</p>
+    <p>隐私政策、使用条款和支持页托管在 GitHub Pages。打开网页时，会向托管服务发起普通网络请求；GitHub 可能按其<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">隐私声明</a>处理 IP 地址等访问资料。法律网页不接收你的回忆库。</p>
+
+    <h2>7. 保留、删除与备份</h2>
+    <p>已保存的回忆在本机保留，直到你删除。删除单条回忆会删除该记录并清理其关联文件，不返还累计免费创建额度。「设置 → 清空所有回忆」会删除回忆记录、清理照片和生成文件、临时文件及小组件镜像，并重置累计创建数量；<strong>不会重置外观、语言或引导偏好，也不会撤销 Apple 购买权益。</strong>若 App 提示清理失败，请按提示重试。</p>
+    <p>清空或删除 App 不会删除原系统相册中的照片、已保存到相册的分享图、其他应用收到的副本或已有系统备份。删除 App 会由 iOS 移除其本地 App 数据；「卸载 App」保留文稿和数据的系统操作与删除 App 不同。</p>
+    <p>App 不提供回忆云同步或完整回忆库备份/恢复功能。根据你的设备设置，本地 App 数据可能包含在 iCloud 或电脑的设备备份中；这些备份由系统及你选择的备份服务管理，开发者无法访问或代为删除。详见 Apple 的<a href="https://support.apple.com/en-gb/108770">iCloud 备份说明</a>。重要照片请自行保留；单张分享图不等于完整回忆库备份。</p>
+
+    <h2>8. 儿童</h2>
     <p>本 App 不以 13 岁以下儿童为对象，也不故意收集儿童的个人信息。</p>
 
-    <h2>8. 变更</h2>
-    <p>政策更新后会修改本页日期。若处理方式有实质变化，会在 App 内或本页说明。</p>
+    <h2>9. 变更</h2>
+    <p>政策更新后会修改本页日期。若信息处理方式有实质变化，会在 App 内或本页说明。</p>
 
-    <h2>9. 联系</h2>
-    <p>请发邮件至 <a href="mailto:funnychen@outlook.com">funnychen@outlook.com</a>，或通过 App Store 上 Memento 的开发者联系入口与我们联系。</p>
+    <h2>10. 联系</h2>
+    <p>请发邮件至 <a href="mailto:funnychen@outlook.com">funnychen@outlook.com</a>。你主动提交的邮件地址、问题描述及附件会用于回复和处理请求；请仅提供必要信息，不要发送支付密码或不必要的私人照片。开发者无法访问你设备上的回忆库，不能远程恢复或删除其中的内容。</p>
 
     <section class="lang" lang="en">
       <h1>Privacy Policy</h1>
-      <p class="meta">Memento · Last updated: 30 August 2026</p>
-      <p>Memento (the “App”) is provided by Barry Chen (the “Developer”). This policy describes how the App handles information. In short: <strong>no account, no developer server, no tracking, and your memories are never uploaded to anything the Developer controls.</strong></p>
+      <p class="meta">Memento · Last updated: 7 October 2026</p>
+      <p>Memento (the “App”) is provided by Barry Chen (the “Developer”). This policy explains how memories, permissions, and system services handle information. <strong>The App has no account, no developer server, no advertising or analytics SDK, and does not upload your memories to the Developer.</strong></p>
 
-      <h2>1. Data we do not collect</h2>
-      <p>The Developer does not collect, sell, or share personal information from the App with advertisers. There is no analytics SDK, no advertising SDK, and no cloud sync operated by the Developer.</p>
-
-      <h2>2. Information stored on your device</h2>
-      <p>The following stays on your iPhone and is removed if you delete the App or clear all memories in Settings:</p>
+      <h2>1. Information stored on your device</h2>
+      <p>To create, browse, edit, search, and share memories, the App stores the following on your iPhone:</p>
       <ul>
-        <li>Photos you capture or pick, and generated memory cards</li>
-        <li>Time, place names, time zone, and notes</li>
-        <li>Appearance and language preferences</li>
-        <li>A cumulative creation count used for the free quota</li>
-        <li>Local summaries used by widgets</li>
+        <li>Original photos you capture or select, render images, and generated memory cards. Original files may include EXIF capture time and GPS information.</li>
+        <li>Capture time, time zone, available coordinates, place names, notes, record identifiers, and creation and modification times.</li>
+        <li>Card-generation results such as whether a person was detected. Person cutouts and photo-framing analysis run on-device and are not used to identify you.</li>
+        <li>Appearance, language, and acknowledgment of onboarding and photo-import guidance.</li>
+        <li>The cumulative number of successfully created memories and a local cache of purchase unlock status. Purchase entitlements are verified through Apple StoreKit.</li>
+        <li>Temporary files for generation, photo replacement, and sharing, as well as a local search index and image cache.</li>
       </ul>
+      <p>The Developer does not collect or sell your photos, notes, or location through the App, or use them for advertising or tracking across apps.</p>
 
-      <h2>3. Permissions</h2>
+      <h2>2. Photos, camera, and location</h2>
       <ul>
-        <li><strong>Camera</strong> — take a photo to create a memory.</li>
-        <li><strong>Photos</strong> — pick an existing photo and read its time and location; save a share image if you choose.</li>
-        <li><strong>Location (When In Use)</strong> — optional. Used to label a captured memory with a place.</li>
+        <li><strong>Camera</strong> — used to create a memory when you choose to take a photo.</li>
+        <li><strong>Photo selection</strong> — the system photo picker provides the single photo you select without requiring access to your entire library. With existing full or limited Photos authorization, the App may use PhotoKit to supplement that photo’s capture time and location; otherwise it uses available file metadata.</li>
+        <li><strong>Add photos</strong> — the App requests permission to add photos when you choose to save a share image to Photos.</li>
+        <li><strong>Location while in use</strong> — the App attempts a one-time location fix when taking a photo to label the memory. It does not continuously track location or record routes in the background. Without permission or a usable fix, you can still create a memory and enter a place manually.</li>
       </ul>
-      <p>You can revoke these permissions in iOS Settings at any time. Related features stop working; saved memories remain on the device.</p>
+      <p>You can manage permissions in iOS Settings. Denying camera or add-photos access limits those features; saved memories remain usable. <strong>Turning off current-location access does not remove saved locations or GPS metadata already in a photo.</strong> Imported photos may still provide coordinates for a place-name lookup.</p>
 
-      <h2>4. On-device processing</h2>
-      <p>Person cutouts run on-device with system vision frameworks. Photos are not sent to a Developer server.</p>
-      <p>Reverse geocoding uses Apple MapKit / Core Location: coordinates are sent to Apple to resolve a place name, and the result is stored only on-device. The Developer’s servers do not receive those coordinates.</p>
+      <h2>3. Apple place lookup and purchase services</h2>
+      <p>When coordinates are available, the App uses Apple MapKit / Core Location reverse geocoding to find a place name and time zone, which may send those coordinates to Apple. Results stay on-device; the Developer does not receive the coordinates. Without network access or a successful lookup, automatic place information may be unavailable; you can enter it manually.</p>
+      <p>Apple StoreKit handles the one-time purchase, restoration, and entitlement verification. The App reads the entitlement on-device and caches unlock status. The Developer does not obtain payment card details or your Apple Account password through the App. Apple’s handling of information for these services is governed by its <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</p>
 
-      <h2>5. Purchases</h2>
-      <p>The one-time unlock is processed by Apple through StoreKit. Payment details stay with Apple. The App only reads on-device whether that product is entitled. It does not store card numbers or Apple ID passwords.</p>
+      <h2>4. Device motion</h2>
+      <p>The share preview uses CoreMotion to read device orientation so the frame and lighting respond to tilting your phone. Samples are used for the current preview, are not saved as memories or activity history, and are not uploaded to the Developer. Sampling stops when the preview ends or becomes inactive. The App does not use health data or step counts.</p>
 
-      <h2>6. Sharing</h2>
-      <p>When you share a card, the system share sheet lets you choose the destination. The Developer does not send the image for you.</p>
+      <h2>5. Home Screen widgets</h2>
+      <p>To display the latest memory and historical recall, the App stores photo thumbnails, memory identifiers, capture times, time zones, place names, photo-framing and update information in a shared App Group container on the same device, and shares your language preference. These files are read by the App’s widgets and are not sent to the Developer. Widgets can show photos and places on your Home Screen; remove them if you do not want others to see this content.</p>
 
-      <h2>7. Children</h2>
+      <h2>6. Sharing and web pages</h2>
+      <p>Only when you choose to share or save does the App provide a share image to your selected app through the system share sheet, or write an image to Photos. The image may include your photo, date, place, and note; check the preview before sharing. The receiving app’s own policy governs how it stores or transmits the image.</p>
+      <p>The privacy, terms, and support pages are hosted on GitHub Pages. Opening a page makes an ordinary network request to the hosting service; GitHub may process access information such as IP addresses under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy Statement</a>. The legal pages do not receive your memory library.</p>
+
+      <h2>7. Retention, deletion, and backups</h2>
+      <p>Saved memories remain on-device until you delete them. Deleting a single memory removes its record and cleans up associated files, without restoring cumulative free quota. “Settings → Clear all memories” deletes memory records, cleans up photo and generated files, temporary files, and the widget mirror, and resets the creation count. <strong>It does not reset appearance, language, or guidance preferences, or revoke Apple purchase entitlements.</strong> If the App reports a cleanup failure, follow the prompt to retry.</p>
+      <p>Clearing memories or deleting the App does not delete original photos in Photos, saved share images, copies received by other apps, or existing system backups. iOS removes local app data when you delete the App; the separate “Offload App” operation retains documents and data.</p>
+      <p>The App does not provide cloud sync or a full-library backup/restore feature. Depending on device settings, local app data may be included in iCloud or computer device backups. The system and your chosen backup service manage those backups; the Developer cannot access or delete them for you. See Apple’s <a href="https://support.apple.com/en-gb/108770">iCloud Backup explanation</a>. Keep your own copies of important photos; a single share image is not a full-library backup.</p>
+
+      <h2>8. Children</h2>
       <p>The App is not directed at children under 13 and does not knowingly collect personal information from children.</p>
 
-      <h2>8. Changes</h2>
-      <p>The date on this page will change when the policy is updated. Material changes will be noted in the App or on this page.</p>
+      <h2>9. Changes</h2>
+      <p>The date on this page changes when the policy is updated. Material changes to information handling will be explained in the App or on this page.</p>
 
-      <h2>9. Contact</h2>
-      <p>Email <a href="mailto:funnychen@outlook.com">funnychen@outlook.com</a>, or contact the Developer through the Memento listing on the App Store.</p>
+      <h2>10. Contact</h2>
+      <p>Email <a href="mailto:funnychen@outlook.com">funnychen@outlook.com</a>. The email address, description, and attachments you voluntarily send are used to reply to and handle your request. Provide only necessary information; do not send payment passwords or unnecessary private photos. The Developer cannot access your on-device memory library or remotely restore or delete its contents.</p>
     </section>
 
     <footer>© 2026 Barry Chen</footer>
